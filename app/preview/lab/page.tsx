@@ -34,7 +34,7 @@ const THREADS = [
     labelX: 0.125,
     stain: "unstained",
     slugs: ["a-barrier-is-necessary", "my-mom-taught-me", "when-plates-get-angry", "feels-like-ive-been-here-before", "moms-like-mom-and-dads-like", "i-went-to-see", "shitting", "painful-story-1", "i-hit-my-flex-as-usual", "being-denied-home-by-my-own-lungs", "a-poem-talking-about-talking-about-myself-talks-about-myself"],
-    continuations: [] as [string, string][],
+    continuations: [] as [string, string, string][],
   },
   {
     id: "atone",
@@ -46,7 +46,7 @@ const THREADS = [
     labelX: 0.125,
     stain: "stained",
     slugs: ["im-sorry", "im-sorry-1", "i-dont-shoot-down", "a-barrier-is-necessary", "god-is-the-devil", "nikola-tosic-said", "ive-been", "hr-girlfriend", "how-to-tell-if-someone-is-hideous", "the-live-edge-over-the-dead-core", "saying-ugly-things-to-an-ugly-thing", "hear-hear-were-here"],
-    continuations: [] as [string, string][],
+    continuations: [] as [string, string, string][],
   },
   {
     id: "ink",
@@ -59,11 +59,19 @@ const THREADS = [
     stain: "unstained",
     slugs: ["william-blake-painting", "i-was-painting", "cough", "hi-paper", "nowadays-before-i-write-i", "thunder-and-a-wave-of-sonder", "see-me-like-my-neighbour-does", "the-mattress-you-slept-on", "see-me-like-my-neighbour-does-i-eye-enacted-the-thrill-pain-gives"],
     continuations: [
-      ["i-was-painting", "thunder-and-a-wave-of-sonder"],
-      ["see-me-like-my-neighbour-does", "see-me-like-my-neighbour-does-i-eye-enacted-the-thrill-pain-gives"],
-    ] as [string, string][],
+      ["i-was-painting", "thunder-and-a-wave-of-sonder", "'bled my blood so livid' returns as 'i used to bleed my blood so vivid'"],
+      ["see-me-like-my-neighbour-does", "see-me-like-my-neighbour-does-i-eye-enacted-the-thrill-pain-gives", "same title, three months apart"],
+    ] as [string, string, string][],
   },
 ] as const;
+
+// every thread's slide, clue → finding, tiered by biosafety level (decided Dec 11)
+const CATALOG: { clue: string; finding: string; bsl: 1 | 2 | 3 | 4 }[] = [
+  ...["WATER:SEA", "PROMISED:WINTER", "ORIGIN:STARS", "CROWN:PURPLE", "ACCLIMATIZATION:NOISE", "EARNED:SLEEP", "MOON:PRAYER"].map((p) => ({ p, bsl: 1 as const })),
+  ...["INK:BLOOD", "WITNESS:PAPER", "RIGHTER:RIDER", "I:EYE", "STRIPPING:SILENCE", "SPACE:LOVE", "WILL:FIRE"].map((p) => ({ p, bsl: 2 as const })),
+  ...["MASK:FACE", "LAMB:PREY", "CROWDED:ALONE", "APPLE:EDEN", "SPAR:GOD", "DOOR:HOME", "PRIMORDIAL:ORDEAL"].map((p) => ({ p, bsl: 3 as const })),
+  ...["WOMB:MOTHER", "SUN:FATHER", "KIDDO:CHILD", "ATONE:SORRY", "ILL:DOC", "FRIENEMY:BRAIN", "BELLS:DEATH"].map((p) => ({ p, bsl: 4 as const })),
+].map(({ p, bsl }) => ({ clue: p.split(":")[0], finding: p.split(":")[1], bsl }));
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const stamp = (d: string) => {
@@ -87,7 +95,7 @@ export default function LabPreviewPage() {
       image: t.image,
       labelX: t.labelX,
       stain: t.stain,
-      continuations: [...t.continuations],
+      continuations: t.continuations.map(([a, b, why]) => ({ from: a, to: b, why })),
       poems,
       card: {
         thread: `${poems.length} poems, ${t.note}`,
@@ -97,5 +105,5 @@ export default function LabPreviewPage() {
     };
   });
 
-  return <LabScene threads={threads} />;
+  return <LabScene threads={threads} catalog={CATALOG} />;
 }
