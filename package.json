@@ -12,8 +12,8 @@
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "^3.1.1",
     "@next/mdx": "^15.2.4",
-    "@react-three/drei": "*",
-    "@react-three/fiber": "*",
+    "@react-three/drei": "^10.7.8",
+    "@react-three/fiber": "^9.7.0",
     "framer-motion": "^12.34.3",
     "gray-matter": "^4.0.3",
     "mediabunny": "^1.55.2",
@@ -22,7 +22,7 @@
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "remark-breaks": "^4.0.0",
-    "three": "*"
+    "three": "~0.185.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
